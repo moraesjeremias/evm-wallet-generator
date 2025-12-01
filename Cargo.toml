@@ -1,0 +1,15 @@
+[package]
+name = "evm-wallet-generator"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+alloy = { version = "1.0.42", features = ["rand", "signers"] }
+
+[profile.release]
+panic = "abort"
+
+[profile.maxperf]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
